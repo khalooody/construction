@@ -1,0 +1,14 @@
+# توحيد نهايات الأسطر: النصّ يُخزَّن ويُسحب بـLF على كل الأنظمة، فلا تظهر فروق
+# وهمية بين ويندوز محلياً وبيئة البناء على Vercel (لينكس).
+* text=auto eol=lf
+
+# الوسائط ثنائية — لا تمسّها أي معالجة لنهايات الأسطر.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.webp  binary
+*.gif   binary
+*.ico   binary
+*.mp4   binary
+*.woff  binary
+*.woff2 binary

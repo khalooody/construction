@@ -1,0 +1,40 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+
+dist
+dist-ssr
+*.local
+
+# مخرجات ومخبأ Vercel المحلّي
+.vercel
+
+# الأصول الخام (PNG/MP4 غير مضغوطة، ~161MB) لا يستهلكها البناء إطلاقاً — النسخ
+# المخدومة هي ‎.webp‎ داخل public/. استبعادها يُبقي المستودع خفيفاً والنشر سريعاً.
+assets-source
+
+# إعدادات Claude Code المحلّية (خاصة بالجهاز)
+.claude/settings.local.json
+
+# متغيّرات البيئة — لا تُرفع أبداً؛ القالب في .env.example
+.env
+.env.*
+!.env.example
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

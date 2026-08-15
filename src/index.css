@@ -1,0 +1,214 @@
+﻿@import 'tailwindcss';
+@import './styles/tokens.css';
+
+@theme {
+  --font-sans: 'Tajawal', system-ui, sans-serif;
+}
+
+@keyframes kenburns {
+  from { transform: scale(1) translate(0, 0); }
+  to   { transform: scale(1.08) translate(1%, -2%); }
+}
+
+@layer utilities {
+  .animate-kenburns {
+    animation: kenburns 24s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  /* Hide scrollbar (used by horizontal sliders) while keeping scroll */
+  .no-scrollbar {
+    scrollbar-width: none;        /* Firefox */
+    -ms-overflow-style: none;     /* IE / old Edge */
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;                /* Chrome / Safari */
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Native scrollbar is replaced by the custom <SmoothScroll /> pill bar. */
+  html,
+  body {
+    scrollbar-width: none;          /* Firefox */
+    -ms-overflow-style: none;       /* IE / old Edge */
+  }
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;                  /* Chrome / Safari */
+  }
+
+  /* Lenis: let it own the scroll position (overrides native smooth-scroll). */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--color-fg-muted);
+    background-color: var(--color-bg-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    color: var(--color-fg);
+    letter-spacing: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  /* Default selection: site yellow highlight + dark ink text */
+  ::selection {
+    background: var(--color-brand-yellow);
+    color: var(--color-ink);
+  }
+  .light-section ::selection {
+    background: var(--color-brand-yellow);
+    color: var(--color-ink);
+  }
+
+  /* Yellow-background sections: invert to a black highlight (yellow text) */
+  #credit-section-7 ::selection,
+  #credit-section-8 ::selection {
+    background: var(--color-ink);
+    color: var(--color-brand-yellow);
+  }
+}
+
+/* ===== Luxury CTA buttons — shared "wipe" foundation + two variants ===== */
+@layer components {
+  /* A colour layer wipes across from the left on hover; label/icon sit above it.
+     Note: button-level transforms are avoided on purpose — GSAP owns the inline
+     transform on these CTAs (scrubbed reveal), so hover motion lives on child
+     elements + box-shadow/colour, which GSAP never touches. */
+  .btn-lux { position: relative; overflow: hidden; isolation: isolate; }
+  .btn-lux > * { position: relative; z-index: 1; }
+  .btn-lux::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform .5s cubic-bezier(.65, .05, .36, 1);
+  }
+  .btn-lux:hover::before,
+  .btn-lux:focus-visible::before { transform: scaleX(1); }
+
+  /* Primary — solid black button: copper wipe, soft glow, an arrow that
+     slides out of the label on hover. */
+  .btn-lux--primary { transition: box-shadow .45s ease; }
+  .btn-lux--primary::before { background: #b87a4d; }
+  .btn-lux--primary:hover,
+  .btn-lux--primary:focus-visible { box-shadow: 0 16px 36px -12px rgba(184, 122, 77, .6); }
+
+  .btn-lux__reveal {
+    display: inline-block;
+    overflow: hidden;
+    max-width: 0;
+    margin-left: 0;
+    opacity: 0;
+    transform: translateX(-8px);
+    white-space: nowrap;
+    transition: max-width .45s cubic-bezier(.65, .05, .36, 1),
+                opacity .4s ease,
+                transform .45s ease,
+                margin-left .45s cubic-bezier(.65, .05, .36, 1);
+  }
+  .btn-lux--primary:hover .btn-lux__reveal,
+  .btn-lux--primary:focus-visible .btn-lux__reveal {
+    max-width: 2em;
+    opacity: 1;
+    transform: translateX(0);
+    margin-left: .7em;
+  }
+
+  /* Amber — solid amber pill: a deeper-amber layer wipes across, soft glow,
+     arrow slides out of the label on hover. */
+  .btn-lux--amber { transition: box-shadow .45s ease; }
+  .btn-lux--amber::before { background: #a4632b; }
+  .btn-lux--amber:hover,
+  .btn-lux--amber:focus-visible { box-shadow: 0 16px 36px -12px rgba(164, 99, 43, .55); }
+  .btn-lux--amber:hover .btn-lux__reveal,
+  .btn-lux--amber:focus-visible .btn-lux__reveal {
+    max-width: 2em;
+    opacity: 1;
+    transform: translateX(0);
+    margin-left: .7em;
+  }
+
+  /* Ghost — bordered button: ink wipe fills it, label + arrow flip to white,
+     arrow nudges to the right. */
+  .btn-lux--ghost { transition: border-color .4s ease, color .35s ease; }
+  .btn-lux--ghost::before { background: #0a0a0a; }
+  .btn-lux--ghost:hover,
+  .btn-lux--ghost:focus-visible { color: #fff; border-color: #0a0a0a; }
+
+  .btn-lux__nudge {
+    display: inline-flex;
+    color: #b87a4d;
+    transition: transform .4s cubic-bezier(.65, .05, .36, 1), color .35s ease;
+  }
+  .btn-lux--ghost:hover .btn-lux__nudge,
+  .btn-lux--ghost:focus-visible .btn-lux__nudge { transform: translateX(7px); color: #fff; }
+
+  /* Slow hover zoom for images whose transform is owned by GSAP. Scaling a
+     wrapper (not the image) keeps it from fighting the GSAP inline transform. */
+  .img-zoom { transition: transform 1.4s cubic-bezier(.2, .6, .2, 1); will-change: transform; }
+  .img-zoom-frame:hover .img-zoom,
+  .img-zoom-frame:focus-within .img-zoom { transform: scale(1.06); }
+
+  /* RevealImage hover zoom — scales this wrapper (GSAP owns the <img> transform
+     for the mouse drift, so the two never fight). Zoom amount comes from the
+     --ri-zoom custom property set per instance. */
+  .ri-zoom-layer {
+    height: 100%;
+    width: 100%;
+    transform-origin: var(--ri-origin, center center);
+    transition: transform .7s cubic-bezier(.2, .6, .2, 1);
+    will-change: transform;
+  }
+  .ri-frame:hover .ri-zoom-layer,
+  .ri-frame:focus-within .ri-zoom-layer { transform: scale(var(--ri-zoom, 1.12)); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ri-zoom-layer { transition: none; }
+    .ri-frame:hover .ri-zoom-layer,
+    .ri-frame:focus-within .ri-zoom-layer { transform: none; }
+  }
+
+  /* شريط المؤشرات (الجودة / المسؤولية الاجتماعية): فاصل رأسي بين الأعمدة فقط.
+     الشبكة عمودان حتى lg ثم أربعة، فيتبع الفاصل عدد الأعمدة الفعلي بدل رقم ثابت
+     — وإلا ظهر خط شارد في بداية الصف الثاني على الموبايل. */
+  .kpi-cell { border-inline-start: 1px solid rgba(27, 27, 28, .12); }
+  .kpi-cell:nth-child(2n + 1) { border-inline-start: none; }
+  @media (min-width: 1024px) {
+    .kpi-cell:nth-child(2n + 1) { border-inline-start: 1px solid rgba(27, 27, 28, .12); }
+    .kpi-cell:nth-child(4n + 1) { border-inline-start: none; }
+  }
+}

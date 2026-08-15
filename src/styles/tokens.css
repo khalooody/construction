@@ -1,0 +1,34 @@
+﻿:root {
+  --font-display: 'Tajawal', system-ui, sans-serif;
+  --font-sans: 'Tajawal', system-ui, sans-serif;
+
+  /* Brand — construction site (درع الوطن للمقاولات) */
+  --color-brand-yellow: #F4C20D;   /* yellow info bands */
+  --color-ink: #1A1A1A;            /* text on yellow / light sections */
+
+  /* رصاصي متوسط لإبراز كلمات داخل العناوين فوق الأسطح الفاتحة. هو مقابلُ
+     `#CECECE` الذي يُبرز كلمات عنوان الهيرو فوق الداكن — نفس اللغة معكوسة.
+     تباينه على السطح الفاتح 4.8:1، فيُقرأ كنصّ عادي لا كعنوان كبير فقط. */
+  --color-ink-soft: #6b6b6b;
+
+  /* السطح الفاتح — أبيض مكسور: الأبيض التام يُجهد العين على المساحات الكبيرة */
+  --color-surface: #f4f4f4;
+
+  /* Page chrome: light neutral (matches credit section / reference) */
+  --color-bg-body: #f5f5f5;
+
+  /* Dark UI surfaces (hero, future sections) */
+  --color-bg: #0c0b0a;
+  --color-bg-elevated: #151311;
+  --color-bg-soft: #1b1916;
+  --color-fg: #f5f0e8;
+  --color-fg-muted: #a39a8c;
+  --color-accent: #c9a962;
+  --color-accent-soft: rgba(201, 169, 98, 0.16);
+  --color-border: rgba(245, 240, 232, 0.12);
+  --color-glow: rgba(201, 169, 98, 0.35);
+
+  --shadow-soft: 0 24px 80px rgba(0, 0, 0, 0.55);
+  --radius-xl: 1.25rem;
+  --radius-full: 9999px;
+}
